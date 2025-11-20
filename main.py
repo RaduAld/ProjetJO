@@ -30,7 +30,7 @@ def menu():
 
 # Fonction principale
 def main():
-     # Appel du menu en boucle et gestion du choix
+    # Appel du menu en boucle et gestion du choix
     while True:
         menu()
         choix = input("Votre choix : ").strip()
