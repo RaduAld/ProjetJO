@@ -1,3 +1,7 @@
+
+DROP TRIGGER IF EXISTS Inscript_numIn_insert;
+DROP TRIGGER IF EXISTS Inscript_numIn_update;
+
 DROP TABLE IF EXISTS LesEpreuves;
 DROP TABLE IF EXISTS LesDisciplines;
 DROP TABLE IF EXISTS LesSportifs;
