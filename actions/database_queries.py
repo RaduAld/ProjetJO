@@ -5,10 +5,9 @@ def liste_epreuves(data, discipline):
         cursor = data.cursor()
         result = cursor.execute(
             """
-                SELECT DISTINCT nomEp, formeEp
-                FROM V0_LesEpreuves
-                WHERE nomDi = ?
-                ORDER BY nomEp
+                SELECT DISTINCT E.nomEp, E.formeEp
+                FROM LesEpreuves as E
+                JOIN LesDisciplines as D ON E.nomEp = D.nomEp AND D.nomDi = ?
             """,
             [discipline])
     except Exception as e:
