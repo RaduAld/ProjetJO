@@ -1,23 +1,5 @@
-CREATE TABLE LesEpreuves
-(
-  numEp NUMBER(3) PRIMARY KEY,
-  nomEp VARCHAR2(20),
-  formeEp VARCHAR2(13),
-  categorieEp VARCHAR2(10),
-  nbSportifsEp NUMBER(2),
-  dateEp DATE,
-  CONSTRAINT EP_CK3 CHECK (numEp > 0),
-  CONSTRAINT EP_CK1 CHECK (formeEp IN ('individuelle','par equipe','par couple')),
-  CONSTRAINT EP_CK2 CHECK (categorieEp IN ('feminin','masculin','mixte')),
-  CONSTRAINT EP_CK4 CHECK (nbSportifsEp > 0)
-);
+PRAGMA foreign_keys = ON;
 
-CREATE TABLE LesDisciplines
-(
- nomEp VARCHAR2(20) PRIMARY KEY,
- nomDi VARCHAR2(20),
- FOREIGN KEY (nomEp) REFERENCES LesEpreuves(nomEp)
-);
 
 CREATE TABLE LesSportifs
 (
@@ -40,6 +22,28 @@ CREATE TABLE LesEquipes
  CONSTRAINT EQ_CK1 CHECK(numEq > 0)
 );
 
+CREATE TABLE LesEpreuves
+(
+  numEp NUMBER(3) PRIMARY KEY,
+  nomEp VARCHAR2(20),
+  formeEp VARCHAR2(13),
+  categorieEp VARCHAR2(10),
+  nbSportifsEp NUMBER(2),
+  dateEp DATE,
+  CONSTRAINT EP_CK3 CHECK (numEp > 0),
+  CONSTRAINT EP_CK1 CHECK (formeEp IN ('individuelle','par equipe','par couple')),
+  CONSTRAINT EP_CK2 CHECK (categorieEp IN ('feminin','masculin','mixte')),
+  CONSTRAINT EP_CK4 CHECK (nbSportifsEp > 0)
+);
+
+CREATE TABLE LesDisciplines
+(
+ nomEp VARCHAR2(20) PRIMARY KEY,
+ nomDi VARCHAR2(20)
+ --FOREIGN KEY (nomEp) REFERENCES LesEpreuves(nomEp)
+ -- Write it into a trigger
+);
+
 CREATE TABLE LesInscriptions
 (
  numIn NUMBER(4),
@@ -56,10 +60,11 @@ CREATE TABLE LesResultats
  gold NUMBER(4),
  silver NUMBER(4),
  bronze NUMBER(4),
- FOREIGN KEY (numEp) REFERENCES LesEpreuves(numEp),
- FOREIGN KEY (gold) REFERENCES LesInscriptions(numIn),
- FOREIGN KEY (silver) REFERENCES LesInscriptions(numIn),
- FOREIGN KEY (bronze) REFERENCES LesInscriptions(numIn)
+ FOREIGN KEY (numEp) REFERENCES LesEpreuves(numEp)
+ --FOREIGN KEY (gold) REFERENCES LesInscriptions(numIn),
+ --FOREIGN KEY (silver) REFERENCES LesInscriptions(numIn),
+ --FOREIGN KEY (bronze) REFERENCES LesInscriptions(numIn)
+ --We are making them into triggers
  -- CONSTRAINT for gold, silver, bronze > 0 not necessary as they will be 
  --		implemented as FOREIGN KEYs of numIn
 );
