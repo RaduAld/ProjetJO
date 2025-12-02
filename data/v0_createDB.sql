@@ -1,6 +1,5 @@
 PRAGMA foreign_keys = ON;
 
-
 CREATE TABLE LesSportifs
 (
   numSp NUMBER(4) PRIMARY KEY,

@@ -15,7 +15,10 @@ actions = {
     "1": lambda: database_functions.database_create(data),
     "2": lambda: database_functions.database_insert(data),
     "3": lambda: database_functions.database_delete(data),
-    "4": lambda: database_queries.liste_epreuves(data, "Ski alpin"),
+    "4": lambda: database_queries.liste_ageSportifs(data),
+    "5": lambda: database_queries.liste_nbEquipiers(data),
+    "6": lambda: database_queries.liste_ageMoyenGagnantsOr(data),
+    "7": lambda: database_queries.liste_classementPays(data),
     "q": quitter
 }
 
@@ -25,7 +28,10 @@ def menu():
     print("1 - Créer la base de données")
     print("2 - Insérer les données du fichier Excel")
     print("3 - Supprimer la base de données")
-    print("4 - Liste des épreuves de ski alpin")
+    print("4 - Liste des ages des sportifs")
+    print("5 - Liste du nombre de sportifs dans une equipe")
+    print("6 - Age moyen dans chaque equipe qui a gagné une medaille d'or")
+    print("7 - Classement par médaille des pays:")
     print("q - Quitter")
 
 # Fonction principale

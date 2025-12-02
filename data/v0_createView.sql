@@ -1,18 +1,15 @@
-DROP VIEW IF EXISTS LesAgesSportifs;
 CREATE VIEW LesAgesSportifs AS
-SELECT numSp, nomSp, prenomSp, pays, categorieSp, dateNaisSp,
+SELECT numSp, nomSp, prenomSp,
     -- Calcul de l'âge précis : (Année en cours - Année naissance) - (1 si l'anniversaire n'est pas encore passé cette année)
     (strftime('%Y', 'now') - strftime('%Y', dateNaisSp)) - 
     (strftime('%m-%d', 'now') < strftime('%m-%d', dateNaisSp)) AS ageSp
 FROM LesSportifs;
 
-DROP VIEW IF EXISTS LesNbsEquipiers;
 CREATE VIEW LesNbsEquipiers AS
 SELECT numEq, COUNT(LesEquipes.numSp)
 FROM LesEquipes
 GROUP BY numEq;
 
-DROP VIEW IF EXISTS AgeMoyenGagnantsOr;
 CREATE VIEW AgeMoyenGagnantsOr AS
 SELECT 
     R.gold AS numEquipe,
@@ -24,7 +21,6 @@ FROM
 GROUP BY 
     R.gold;
 
-DROP VIEW IF EXISTS ClassesmentPays;
 CREATE VIEW ClassesmentPays AS
 SELECT 
     Pays,
@@ -79,5 +75,3 @@ FROM (
 WHERE Pays IS NOT NULL
 GROUP BY Pays
 ORDER BY NbOr DESC, NbArgent DESC, NbBronze DESC;
-
-SELECT * FROM ClassesmentPays;
